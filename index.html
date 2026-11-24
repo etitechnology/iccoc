@@ -36,6 +36,40 @@
         h1, h2, h3, .font-display {
             font-family: 'Noto Serif', serif;
         }
+
+        /* Poster carousel */
+        .poster-track {
+            scrollbar-width: none;
+        }
+        .poster-track::-webkit-scrollbar {
+            display: none;
+        }
+        /* Blurred copy of each poster fills the frame, so posters of any shape look intentional */
+        .poster-slide::before {
+            content: "";
+            position: absolute;
+            inset: -40px;
+            background-image: var(--poster);
+            background-size: cover;
+            background-position: center;
+            filter: blur(32px);
+            opacity: 0.35;
+        }
+        /* Keep the dots from covering the bottom of the poster (QR codes, dates, etc.) */
+        #poster-carousel.has-controls .poster-slide > a {
+            padding-bottom: 3.5rem;
+        }
+        .poster-dot {
+            height: 0.5rem;
+            width: 0.5rem;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.5);
+            transition: width 200ms, background-color 200ms;
+        }
+        .poster-dot[aria-current="true"] {
+            width: 1.5rem;
+            background-color: #ecb613;
+        }
     </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 transition-colors duration-300">
@@ -92,36 +126,62 @@
             </div>
         </section>
 
-        <!-- Prayer Times Section -->
+        <!-- Posters + Prayer Times Section -->
         <section class="px-4 md:px-20 py-12">
-            <div class="max-w-[1200px] mx-auto">
-                <div class="flex items-center justify-between mb-8">
-                    <h2 class="text-gray-900 dark:text-white text-3xl font-bold font-display">Today's Prayer Times</h2>
-                    <a href="islamic-info" class="px-3 py-1 bg-primary/10 text-primary border border-primary/20 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-primary/20 transition-colors">
-                        View All Info
-                    </a>
+            <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Poster Carousel
+                     To add a poster: put the image in media/ and copy one <li> block below.
+                     Arrows, dots and auto-advance appear automatically once there are 2+ posters. -->
+                <div id="poster-carousel" class="lg:col-span-7 relative h-[520px] md:h-[600px] rounded-xl overflow-hidden bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm" role="region" aria-roledescription="carousel" aria-label="Announcements">
+                    <ul class="poster-track flex h-full overflow-x-auto overflow-y-hidden snap-x snap-mandatory">
+                        <li class="poster-slide relative shrink-0 w-full h-full snap-center">
+                            <a href="media/Ramadan_poster.jpeg" target="_blank" rel="noopener" title="View full poster" class="relative z-10 block w-full h-full p-4">
+                                <img src="media/Ramadan_poster.jpeg" alt="Support ICCOC this Ramadan: nightly Taraweeh prayers and weekend community iftars. Help us raise $30,000 to cover our Ramadan program costs. Donate at iccoc.net/donate." class="w-full h-full object-contain drop-shadow-2xl"/>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <button type="button" data-carousel-prev aria-label="Previous poster" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full bg-background-dark/70 text-white backdrop-blur hover:bg-primary hover:text-background-dark transition-colors">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <button type="button" data-carousel-next aria-label="Next poster" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full bg-background-dark/70 text-white backdrop-blur hover:bg-primary hover:text-background-dark transition-colors">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                    <div data-carousel-dots class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 items-center gap-2 rounded-full bg-background-dark/60 px-3 py-2 backdrop-blur"></div>
                 </div>
-                <div id="prayer-times-container" class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
-                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Fajr</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">--:--</p>
+
+                <!-- Prayer Times -->
+                <div class="lg:col-span-5 flex flex-col rounded-xl overflow-hidden bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
+                    <div class="px-6 py-5 border-b border-gray-100 dark:border-border-dark">
+                        <h2 class="text-gray-900 dark:text-white text-2xl md:text-3xl font-bold font-display">Today's Prayer Times</h2>
                     </div>
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
-                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Dhuhr</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">--:--</p>
-                    </div>
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
-                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Asr</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">--:--</p>
-                    </div>
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
-                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Maghrib</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">--:--</p>
-                    </div>
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
-                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Isha</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">--:--</p>
-                    </div>
+                    <ul id="prayer-times-container" class="flex-1 flex flex-col">
+                        <li class="flex-1 flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-100 dark:border-border-dark">
+                            <span class="text-gray-600 dark:text-gray-300 font-medium">Fajr</span>
+                            <span data-prayer-time="Fajr" class="text-gray-900 dark:text-primary text-2xl font-bold tabular-nums">--:--</span>
+                        </li>
+                        <li class="flex-1 flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-100 dark:border-border-dark">
+                            <span class="text-gray-600 dark:text-gray-300 font-medium">Dhuhr</span>
+                            <span data-prayer-time="Dhuhr" class="text-gray-900 dark:text-primary text-2xl font-bold tabular-nums">--:--</span>
+                        </li>
+                        <li class="flex-1 flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-100 dark:border-border-dark">
+                            <span class="text-gray-600 dark:text-gray-300 font-medium">Asr</span>
+                            <span data-prayer-time="Asr" class="text-gray-900 dark:text-primary text-2xl font-bold tabular-nums">--:--</span>
+                        </li>
+                        <li class="relative flex-1 flex items-center justify-between gap-4 px-6 py-4 bg-primary/10 border-b border-gray-100 dark:border-border-dark">
+                            <span class="absolute inset-y-0 left-0 w-1 bg-primary" aria-hidden="true"></span>
+                            <span class="text-primary text-sm font-bold uppercase tracking-wider">Maghrib</span>
+                            <span data-prayer-time="Maghrib" class="text-gray-900 dark:text-primary text-2xl font-bold tabular-nums">--:--</span>
+                        </li>
+                        <li class="flex-1 flex items-center justify-between gap-4 px-6 py-4">
+                            <span class="text-gray-600 dark:text-gray-300 font-medium">Isha</span>
+                            <span data-prayer-time="Isha" class="text-gray-900 dark:text-primary text-2xl font-bold tabular-nums">--:--</span>
+                        </li>
+                    </ul>
+                    <a href="islamic-info" class="flex items-center justify-center gap-1 px-6 py-4 border-t border-gray-100 dark:border-border-dark text-primary text-xs font-bold uppercase tracking-widest hover:bg-primary/10 transition-colors">
+                        View All Info <span class="material-symbols-outlined text-base">arrow_forward</span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -227,30 +287,10 @@
 
             if (data.status === 'success') {
                 const times = data.data.times;
-                const container = document.getElementById('prayer-times-container');
-
-                container.innerHTML = `
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
-                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Fajr</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">${convertTo12Hour(times.Fajr)}</p>
-                    </div>
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
-                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Dhuhr</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">${convertTo12Hour(times.Dhuhr)}</p>
-                    </div>
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
-                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Asr</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">${convertTo12Hour(times.Asr)}</p>
-                    </div>
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm border-primary/50 ring-1 ring-primary/20">
-                        <p class="text-primary text-sm font-bold uppercase tracking-wider">Maghrib</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">${convertTo12Hour(times.Maghrib)}</p>
-                    </div>
-                    <div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm">
-                        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Isha</p>
-                        <p class="text-gray-900 dark:text-primary text-2xl font-bold">${convertTo12Hour(times.Isha)}</p>
-                    </div>
-                `;
+                document.querySelectorAll('[data-prayer-time]').forEach(el => {
+                    const time = times[el.dataset.prayerTime];
+                    if (time) el.textContent = convertTo12Hour(time);
+                });
             }
         } catch (error) {
             console.error('Error loading prayer times:', error);
@@ -258,6 +298,94 @@
     }
 
     loadPrayerTimes();
+
+    // Poster carousel: native swipe/scroll-snap, plus arrows, dots and auto-advance when there are 2+ posters
+    (function initPosterCarousel() {
+        const root = document.getElementById('poster-carousel');
+        if (!root) return;
+
+        const track = root.querySelector('.poster-track');
+        const slides = Array.from(track.children);
+
+        slides.forEach((slide, i) => {
+            const img = slide.querySelector('img');
+            if (img) slide.style.setProperty('--poster', `url("${img.src}")`);
+            slide.setAttribute('role', 'group');
+            slide.setAttribute('aria-roledescription', 'slide');
+            slide.setAttribute('aria-label', `${i + 1} of ${slides.length}`);
+        });
+
+        if (slides.length < 2) return;
+
+        const AUTO_ADVANCE_MS = 7000;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const prevBtn = root.querySelector('[data-carousel-prev]');
+        const nextBtn = root.querySelector('[data-carousel-next]');
+        const dotsWrap = root.querySelector('[data-carousel-dots]');
+
+        root.classList.add('has-controls');
+        [prevBtn, nextBtn, dotsWrap].forEach(el => {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        });
+
+        const dots = slides.map((_, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'poster-dot';
+            dot.setAttribute('aria-label', `Show poster ${i + 1}`);
+            dot.addEventListener('click', () => goTo(i));
+            dotsWrap.appendChild(dot);
+            return dot;
+        });
+
+        function currentIndex() {
+            return Math.round(track.scrollLeft / track.clientWidth);
+        }
+
+        function setActiveDot(index) {
+            dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+        }
+
+        function goTo(i) {
+            const index = (i + slides.length) % slides.length;
+            track.scrollTo({ left: index * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+            setActiveDot(index);
+        }
+
+        prevBtn.addEventListener('click', () => goTo(currentIndex() - 1));
+        nextBtn.addEventListener('click', () => goTo(currentIndex() + 1));
+
+        // After a swipe settles, sync the dots to wherever the track landed
+        let settleTimer = null;
+        track.addEventListener('scroll', () => {
+            clearTimeout(settleTimer);
+            settleTimer = setTimeout(() => setActiveDot(currentIndex()), 120);
+        }, { passive: true });
+        setActiveDot(0);
+
+        // Auto-advance pauses on hover/focus, and stops for good once someone swipes
+        let autoAdvance = !reduceMotion;
+        let timer = null;
+        const start = () => {
+            if (autoAdvance && !timer) timer = setInterval(() => goTo(currentIndex() + 1), AUTO_ADVANCE_MS);
+        };
+        const stop = () => {
+            clearInterval(timer);
+            timer = null;
+        };
+
+        root.addEventListener('mouseenter', stop);
+        root.addEventListener('mouseleave', start);
+        root.addEventListener('focusin', stop);
+        root.addEventListener('focusout', start);
+        track.addEventListener('touchstart', () => {
+            autoAdvance = false;
+            stop();
+        }, { passive: true });
+        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+        start();
+    })();
 </script>
 </body>
 </html>
