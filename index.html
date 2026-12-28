@@ -22,6 +22,16 @@
         #poster-carousel.has-controls .poster-slide > a {
             padding-bottom: 3.5rem;
         }
+        .poster-slide > a {
+            cursor: zoom-in;
+        }
+        /* Keep the page still behind the enlarged poster */
+        html:has(#poster-lightbox[open]) {
+            overflow: hidden;
+        }
+        #poster-lightbox::backdrop {
+            background-color: rgba(0, 0, 0, 0.85);
+        }
         .poster-dot {
             height: 0.5rem;
             width: 0.5rem;
@@ -91,16 +101,17 @@
 
                 <!-- Poster Carousel
                      To add a poster: put the image in media/ and copy one <li> block below.
+                     Clicking any poster enlarges it in a pop-up; nothing extra to set up.
                      Arrows, dots and auto-advance appear automatically once there are 2+ posters. -->
                 <div id="poster-carousel" class="lg:col-span-7 relative h-[520px] md:h-[600px] rounded-xl overflow-hidden bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm" role="region" aria-roledescription="carousel" aria-label="Announcements">
                     <ul class="poster-track flex h-full overflow-x-auto overflow-y-hidden snap-x snap-mandatory">
                         <li class="poster-slide relative shrink-0 w-full h-full snap-center">
-                            <a href="media/IMG_5855.jpeg" target="_blank" rel="noopener" title="View full poster" class="relative z-10 block w-full h-full p-4">
+                            <a href="media/IMG_5855.jpeg" target="_blank" rel="noopener" class="relative z-10 block w-full h-full p-4">
                                 <img src="media/IMG_5855.jpeg" alt="Support ICCOC Ramadan 2027: nightly Isha prayers at 7:30 PM, nightly Taraweeh prayers and weekend community iftars. Help us raise $30,000 to cover our Ramadan 2027 program costs. Donate at iccoc.net/donate." class="w-full h-full object-contain drop-shadow-2xl"/>
                             </a>
                         </li>
                         <li class="poster-slide relative shrink-0 w-full h-full snap-center">
-                            <a href="media/isha-prayer.jpg" target="_blank" rel="noopener" title="View full poster" class="relative z-10 block w-full h-full p-4">
+                            <a href="media/isha-prayer.jpg" target="_blank" rel="noopener" class="relative z-10 block w-full h-full p-4">
                                 <img src="media/isha-prayer.jpg" alt="Join ICCOC for Isha prayer at 7:30 PM every night. Iqama at 7:45 PM, followed by an informative Khatira. Irvine Lanes, 2nd Floor. Follow @ICCOC_MASJID on Instagram and ICCOC on Facebook." class="w-full h-full object-contain drop-shadow-2xl"/>
                             </a>
                         </li>
@@ -231,6 +242,18 @@
     </footer>
 </div>
 
+<!-- Enlarged poster, opened by clicking a poster in the carousel -->
+<dialog id="poster-lightbox" aria-label="Enlarged poster" class="m-0 h-[100dvh] w-screen max-h-none max-w-none bg-transparent p-0">
+    <div class="flex h-full w-full flex-col items-center gap-3 p-2 md:p-6">
+        <button type="button" data-lightbox-close aria-label="Close" class="flex h-11 w-11 shrink-0 items-center justify-center self-end rounded-full bg-white text-background-dark shadow-lg hover:bg-primary transition-colors">
+            <span aria-hidden="true" class="material-symbols-outlined">close</span>
+        </button>
+        <div class="flex min-h-0 w-full flex-1 items-center justify-center">
+            <img alt="" class="max-h-full max-w-full rounded-lg object-contain"/>
+        </div>
+    </div>
+</dialog>
+
 <script>
     // Poster carousel: native swipe/scroll-snap, plus arrows, dots and auto-advance when there are 2+ posters
     (function initPosterCarousel() {
@@ -241,9 +264,26 @@
         const slides = Array.from(track.children);
 
         slides.forEach((slide, i) => {
+            slide.querySelector('a').title = 'View larger';
             slide.setAttribute('role', 'group');
             slide.setAttribute('aria-roledescription', 'slide');
             slide.setAttribute('aria-label', `${i + 1} of ${slides.length}`);
+        });
+
+        // Clicking a poster enlarges it in place. Its link still works for "open in new tab" and without JavaScript.
+        const lightbox = document.getElementById('poster-lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+        track.addEventListener('click', event => {
+            const link = event.target.closest('a');
+            if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            lightboxImg.src = link.href;
+            lightboxImg.alt = link.querySelector('img').alt;
+            lightbox.showModal();
+        });
+        // The X or anywhere outside the poster closes it; Escape is built in
+        lightbox.addEventListener('click', event => {
+            if (event.target !== lightboxImg) lightbox.close();
         });
 
         if (slides.length < 2) return;
@@ -298,7 +338,7 @@
         let autoAdvance = !reduceMotion;
         let timer = null;
         const start = () => {
-            if (autoAdvance && !timer) timer = setInterval(() => goTo(currentIndex() + 1), AUTO_ADVANCE_MS);
+            if (autoAdvance && !timer && !lightbox.open) timer = setInterval(() => goTo(currentIndex() + 1), AUTO_ADVANCE_MS);
         };
         const stop = () => {
             clearInterval(timer);
@@ -309,6 +349,9 @@
         root.addEventListener('mouseleave', start);
         root.addEventListener('focusin', stop);
         root.addEventListener('focusout', start);
+        lightbox.addEventListener('close', () => {
+            if (!root.matches(':hover')) start();
+        });
         track.addEventListener('touchstart', () => {
             autoAdvance = false;
             stop();
