@@ -4,7 +4,7 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("media");
     eleventyConfig.addPassthroughCopy("CNAME");
 
-    // src/school.njk -> _site/school.html (not school/index.html), so the
+    // src/school.html -> _site/school.html (not school/index.html), so the
     // extensionless URLs GitHub Pages serves (/school) stay exactly as they are.
     eleventyConfig.addGlobalData("permalink", () => data => `${data.page.filePathStem}.html`);
 
@@ -12,6 +12,8 @@ export default function (eleventyConfig) {
     eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
     return {
+        // Pages are .html files that use Nunjucks tags ({% extends %}, {% block %})
+        htmlTemplateEngine: "njk",
         dir: {
             input: "src",
             output: "_site"

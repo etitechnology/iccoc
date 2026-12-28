@@ -20,9 +20,9 @@
 {%- if innerWrapperClass %}
 <div class="{{ innerWrapperClass }}">
 {%- endif %}
-{% include "header.njk" %}
+{% include "header.html" %}
 {% block content %}{% endblock %}
-{% include "footer.njk" -%}
+{% include "footer.html" -%}
 {% if innerWrapperClass %}
 </div>
 {%- endif %}
