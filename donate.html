@@ -48,48 +48,58 @@ Donate
 
 
 <main class="flex-1 flex flex-col items-center">
-<div class="flex flex-wrap justify-between gap-6 mb-12">
-<div class="flex min-w-72 flex-col gap-4 max-w-2xl">
-
-</div>
-</div>
-</div>
-</div>
-
 <!-- Donation Interface with Zeffy Embed -->
-<div class="px-4 md:px-20 lg:px-40 pb-20">
+<div class="w-full px-4 md:px-20 lg:px-40 pt-12 pb-20">
 <div class="max-w-[1200px] mx-auto">
 <div class="text-center mb-10">
 <h2 class="text-3xl font-bold font-display mb-4">Make a Donation</h2>
 <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
 The Islamic Community Center of Orange County (ICCOC) is a 501(c)(3) non-profit organization. All donations are tax-deductible and go directly towards serving our community. <br /> <br /> 100% of your donation goes to ICCOC with zero fees*.</p>
-<div class="mt-4 max-w-xl mx-auto bg-orange-500/15 border border-orange-500/30 rounded-lg px-5 py-3">
+</div>
+
+<!-- Step 1: fund cards are built from ICCOC.FUNDS in assets/site.js -->
+<section class="max-w-2xl mx-auto mb-12">
+<h3 id="fund-label" class="flex items-center justify-center gap-3 text-xl font-bold mb-5">
+<span class="flex shrink-0 items-center justify-center size-8 rounded-full bg-primary text-background-dark text-base font-bold font-sans">1</span>
+Choose a fund
+</h3>
+<div id="fund-buttons" role="group" aria-labelledby="fund-label" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+</section>
+
+<!-- Step 2 -->
+<section class="max-w-2xl mx-auto mb-8">
+<h3 aria-live="polite" class="flex items-center justify-center gap-3 text-xl font-bold mb-5">
+<span class="flex shrink-0 items-center justify-center size-8 rounded-full bg-primary text-background-dark text-base font-bold font-sans">2</span>
+<span>Donate to <span data-fund-name class="text-primary">General Fund</span></span>
+</h3>
+<div class="bg-orange-500/15 border border-orange-500/30 rounded-lg px-5 py-3 text-center">
 <p class="text-slate-600 dark:text-slate-400">*Zeffy asks for an optional contribution to support their service, you can choose not to pay it by clicking on the default contribution value, choosing "Other", and then entering 0 at the payment step.</p>
 </div>
 <!-- Mobile wallet notice -->
-<div class="mt-4 max-w-xl mx-auto bg-blue-500/10 border border-blue-500/25 rounded-lg px-5 py-4 flex flex-col items-center gap-3">
-<img src="media/Payment-Logos.png" alt="Apple Pay and Google Pay" class="h-16"/>
-<p class="text-slate-600 dark:text-slate-400 text-sm text-center">
-Want to pay with <strong>Apple Pay</strong> or <strong>Google Pay</strong>? The embedded form doesn't support mobile wallets — open it in a new tab to use them.
+<div class="mt-4 bg-blue-500/10 border border-blue-500/25 rounded-lg px-5 py-4 flex flex-col sm:flex-row items-center gap-4">
+<img src="media/Payment-Logos.png" alt="Apple Pay and Google Pay" class="h-12"/>
+<p class="flex-1 text-slate-600 dark:text-slate-400 text-sm text-center sm:text-left">
+To use <strong>Apple Pay</strong> or <strong>Google Pay</strong>, open the <strong data-fund-name>General Fund</strong> form in a new tab. Otherwise, use the form below.
 </p>
-<a href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-8425" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-lg h-10 px-6 bg-primary text-background-dark text-sm font-bold transition-transform active:scale-95">
+<a id="zeffy-link" href="https://www.zeffy.com/en-US/donation-form/donate-to-make-a-difference-8425" target="_blank" rel="noopener noreferrer" class="flex shrink-0 items-center justify-center gap-2 rounded-lg h-10 px-5 border border-primary text-gray-900 dark:text-primary text-sm font-bold hover:bg-primary/10 transition-colors">
 <span class="material-symbols-outlined text-sm">open_in_new</span>
 Open in New Tab
 </a>
 </div>
-</div>
+</section>
 
 <!-- Zeffy Donation Embed -->
 <div class="bg-white dark:bg-surface-darker rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden">
-<div class="p-4 border-b border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-black/20 flex items-center justify-between">
+<div class="p-4 border-b border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-black/20 flex flex-wrap items-center justify-between gap-2">
 <span class="text-sm font-bold text-slate-500 dark:text-slate-400 flex items-center gap-2">
 <span class="material-symbols-outlined text-sm">lock</span>
 Secure Donation via Zeffy
 </span>
+<span class="text-sm text-right">Donating to: <strong data-fund-name class="text-primary">General Fund</strong></span>
 </div>
 <!-- Zeffy Embed -->
 <div class="min-h-[800px]">
-<iframe src="https://www.zeffy.com/en-US/embed/donation-form/donate-to-make-a-difference-8425" style="border:0; width:100%; min-height:800px" frameborder="0" scrolling="yes"></iframe>
+<iframe id="zeffy-frame" title="Donation form" src="https://www.zeffy.com/en-US/embed/donation-form/donate-to-make-a-difference-8425" style="border:0; width:100%; min-height:800px" frameborder="0" scrolling="yes"></iframe>
 </div>
 <div class="p-6 bg-slate-50 dark:bg-black/20 border-t border-slate-200 dark:border-border-dark text-center">
 <p class="text-xs text-slate-500 dark:text-slate-400">
@@ -152,5 +162,62 @@ Get Directions <span class="material-symbols-outlined text-xs">arrow_forward</sp
 </footer>
 </div>
 </div>
+<script>
+// The fund list lives in assets/site.js (ICCOC.FUNDS), shared with the header's Donate menu
+const FUNDS = ICCOC.FUNDS;
+
+(function () {
+    const ZEFFY = 'https://www.zeffy.com/en-US';
+    const ACTIVE = ['border-primary', 'bg-primary/10'];
+    const INACTIVE = ['border-slate-300', 'dark:border-border-dark', 'hover:border-primary'];
+    const buttons = {};
+
+    function selectFund(key) {
+        const { label, slug } = FUNDS[key];
+        document.getElementById('zeffy-link').href = `${ZEFFY}/donation-form/${slug}`;
+
+        const frame = document.getElementById('zeffy-frame');
+        const src = `${ZEFFY}/embed/donation-form/${slug}`;
+        if (frame.src !== src) {
+            // Swap the element rather than its src, which would add a Back button step
+            const next = frame.cloneNode();
+            next.src = src;
+            next.title = `${label} donation form`;
+            frame.replaceWith(next);
+        }
+
+        document.querySelectorAll('[data-fund-name]').forEach(el => { el.textContent = label; });
+
+        Object.entries(buttons).forEach(([k, btn]) => {
+            const active = k === key;
+            btn.setAttribute('aria-pressed', active);
+            btn.querySelector('[data-icon]').textContent = active ? 'check_circle' : 'radio_button_unchecked';
+            ACTIVE.forEach(c => btn.classList.toggle(c, active));
+            INACTIVE.forEach(c => btn.classList.toggle(c, !active));
+        });
+    }
+
+    Object.entries(FUNDS).forEach(([key, { label, description }]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'flex items-center gap-4 rounded-xl p-5 border-2 text-left transition-colors';
+        btn.innerHTML = `
+            <span data-icon aria-hidden="true" class="material-symbols-outlined text-primary"></span>
+            <span>
+                <span class="block font-bold">${label}</span>
+                <span class="block text-sm text-slate-600 dark:text-slate-400">${description}</span>
+            </span>`;
+        btn.addEventListener('click', () => {
+            selectFund(key);
+            history.replaceState(null, '', `?fund=${key}`);
+        });
+        buttons[key] = btn;
+        document.getElementById('fund-buttons').append(btn);
+    });
+
+    const requested = new URLSearchParams(location.search).get('fund');
+    selectFund(Object.hasOwn(FUNDS, requested) ? requested : Object.keys(FUNDS)[0]);
+})();
+</script>
 </body>
 </html>
