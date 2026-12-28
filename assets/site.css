@@ -1,0 +1,13 @@
+/* Shared styles for every page. Page-specific styles stay in that page's own <style> block. */
+
+body {
+    font-family: 'Noto Sans', sans-serif;
+}
+
+h1, h2, h3, .font-display {
+    font-family: 'Noto Serif', serif;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
