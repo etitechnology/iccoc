@@ -1,0 +1,61 @@
+---
+title: "Contact ICCOC"
+bodyClass: "bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 min-h-screen"
+wrapperClass: "relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden"
+innerWrapperClass: "layout-container flex h-full grow flex-col"
+---
+{% extends "base.njk" %}
+
+{% block content %}
+<main class="flex-1 flex flex-col items-center">
+<div class="layout-content-container flex flex-col max-w-[1200px] w-full px-6 lg:px-10 py-12">
+<div class="flex flex-wrap justify-between gap-6 mb-12">
+<div class="flex min-w-72 flex-col gap-4 max-w-2xl">
+<h1 class="text-slate-900 dark:text-white text-5xl font-display font-bold leading-tight">Contact Us</h1>
+<p class="text-slate-600 dark:text-muted-dark text-lg font-normal leading-relaxed">
+We are here to serve our community. Whether you have a general inquiry, want to volunteer, or need assistance, please reach out to us.
+</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+<div class="flex flex-col gap-2 p-6 rounded-xl bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark">
+<div class="flex items-center gap-3 text-primary mb-2">
+<span class="material-symbols-outlined">mail</span>
+<p class="text-sm font-semibold uppercase tracking-wider">Email Us</p>
+</div>
+<a href="mailto:contact@iccoc.net" class="text-xl font-medium hover:text-primary">contact@iccoc.net</a>
+<p class="text-sm text-slate-500 dark:text-muted-dark">For any inquiries, donations, or partnership opportunities.</p>
+</div>
+<div class="flex flex-col gap-2 p-6 rounded-xl bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark">
+<div class="flex items-center gap-3 text-primary mb-2">
+<span class="material-symbols-outlined">call</span>
+<p class="text-sm font-semibold uppercase tracking-wider">Call Us</p>
+</div>
+<a href="tel:9493450923" class="text-xl font-medium hover:text-primary">(949) 345-0923</a>
+<p class="text-sm text-slate-500 dark:text-muted-dark">Mon-Fri from 9am to 5pm PST.</p>
+</div>
+<div class="flex flex-col gap-2 p-6 rounded-xl bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark">
+<div class="flex items-center gap-3 text-primary mb-2">
+<span class="material-symbols-outlined">location_on</span>
+<p class="text-sm font-semibold uppercase tracking-wider">Visit Us (Office)</p>
+</div>
+<p class="text-base font-medium">5015 Birch Street, Unit 105<br/>Newport Beach, CA 92660</p>
+<p class="text-sm text-slate-500 dark:text-muted-dark">Our official mailing address and office location.</p>
+</div>
+<div class="md:col-span-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 rounded-xl bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">campaign</span>
+<p class="text-sm font-semibold uppercase tracking-wider">Follow Us</p>
+</div>
+<p class="text-sm text-slate-500 dark:text-muted-dark">Find ICCOC on Instagram and Facebook.</p>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<a href="https://www.instagram.com/iccoc_masjid/" target="_blank" rel="noopener" class="flex items-center gap-2 text-lg font-medium hover:text-primary transition-colors"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram</a>
+<a href="https://www.facebook.com/p/ICCOC-61596810030677/" target="_blank" rel="noopener" class="flex items-center gap-2 text-lg font-medium hover:text-primary transition-colors"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+{% endblock %}

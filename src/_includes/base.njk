@@ -1,0 +1,32 @@
+{#- The one shared page shell. Every page in src/ extends this and fills in the blocks.
+    Links here are root-absolute (/school, /media/...) so they also work on the 404 page,
+    which GitHub Pages serves at any depth (e.g. /foo/bar). -#}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{{ title }}</title>
+    <link rel="icon" type="image/svg+xml" href="/media/favicon.svg"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="/assets/site.css"/>
+    <script src="/assets/site.js"></script>
+{%- block head %}{% endblock %}
+</head>
+<body class="{{ bodyClass or 'bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100' }}">
+<div class="{{ wrapperClass or 'relative flex min-h-screen w-full flex-col overflow-x-hidden' }}">
+{%- if innerWrapperClass %}
+<div class="{{ innerWrapperClass }}">
+{%- endif %}
+{% include "header.njk" %}
+{% block content %}{% endblock %}
+{% include "footer.njk" -%}
+{% if innerWrapperClass %}
+</div>
+{%- endif %}
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

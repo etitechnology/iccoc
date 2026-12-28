@@ -106,3 +106,7 @@ yarn-error.log*
 tmp/
 temp/
 *.tmp
+
+# Eleventy build
+node_modules/
+_site/

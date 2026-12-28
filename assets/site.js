@@ -30,7 +30,7 @@ const ICCOC = {
     // Donation funds, shown in the header's Donate menu and as cards on the donate page.
     // Add a fund by adding an entry. The slug is the last part of its Zeffy link:
     // https://www.zeffy.com/en-US/donation-form/<slug>
-    // The first fund is the default. Link straight to one with donate?fund=<key>
+    // The first fund is the default. Link straight to one with /donate?fund=<key>
     FUNDS: {
         general: {
             menuLabel: 'General Donation',
@@ -79,7 +79,7 @@ const ICCOC = {
 
 // Turns the header's Donate link into a menu of funds. Without JavaScript it stays a plain link.
 function setupDonateMenu() {
-    const link = document.querySelector('header a[href="donate"]');
+    const link = document.querySelector('header a[href="/donate"]');
     if (!link) return;
 
     const wrapper = document.createElement('div');
@@ -97,7 +97,7 @@ function setupDonateMenu() {
     menu.className = 'hidden absolute right-0 top-full mt-2 w-52 rounded-lg border border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-xl overflow-hidden';
     Object.entries(ICCOC.FUNDS).forEach(([key, { menuLabel }]) => {
         const item = document.createElement('a');
-        item.href = `donate?fund=${key}`;
+        item.href = `/donate?fund=${key}`;
         item.textContent = menuLabel;
         item.className = 'block px-5 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary transition-colors';
         menu.append(item);
