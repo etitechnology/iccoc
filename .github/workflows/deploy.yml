@@ -5,6 +5,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+  schedule:
+    # 02:17 PST / 03:17 PDT. Midnight already has a schedule from the previous build.
+    - cron: '17 10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +31,11 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v6
       - run: npm ci
+      - run: npm test
+      - name: Refresh Orange County prayer times and Nisab
+        run: npm run refresh
+        env:
+          ISLAMIC_API_KEY: ${{ secrets.ISLAMIC_API_KEY }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

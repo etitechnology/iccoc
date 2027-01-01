@@ -1,0 +1,13 @@
+{
+  "updated": "Dec 31, 2026",
+  "gold": {
+    "weight": 87.48,
+    "unit_price": 114.9929,
+    "nisab_amount": 10059.58
+  },
+  "silver": {
+    "weight": 612.36,
+    "unit_price": 1.3606,
+    "nisab_amount": 833.18
+  }
+}

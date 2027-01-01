@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "eleventy",
-    "start": "eleventy --serve"
+    "start": "eleventy --serve",
+    "refresh": "node scripts/refresh-data.js",
+    "test": "node --test"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.2.0"

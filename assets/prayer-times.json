@@ -1,0 +1,596 @@
+{
+  "timeZone": "America/Los_Angeles",
+  "days": {
+    "2027-01-01": {
+      "times": {
+        "Fajr": "05:42",
+        "Dhuhr": "11:55",
+        "Asr": "14:35",
+        "Maghrib": "16:54",
+        "Isha": "18:08"
+      },
+      "hijri": "23 Rajab 1448 AH"
+    },
+    "2027-01-02": {
+      "times": {
+        "Fajr": "05:42",
+        "Dhuhr": "11:55",
+        "Asr": "14:36",
+        "Maghrib": "16:55",
+        "Isha": "18:08"
+      },
+      "hijri": "24 Rajab 1448 AH"
+    },
+    "2027-01-03": {
+      "times": {
+        "Fajr": "05:42",
+        "Dhuhr": "11:56",
+        "Asr": "14:37",
+        "Maghrib": "16:55",
+        "Isha": "18:09"
+      },
+      "hijri": "25 Rajab 1448 AH"
+    },
+    "2027-01-04": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "11:56",
+        "Asr": "14:37",
+        "Maghrib": "16:56",
+        "Isha": "18:10"
+      },
+      "hijri": "26 Rajab 1448 AH"
+    },
+    "2027-01-05": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "11:57",
+        "Asr": "14:38",
+        "Maghrib": "16:57",
+        "Isha": "18:10"
+      },
+      "hijri": "27 Rajab 1448 AH"
+    },
+    "2027-01-06": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "11:57",
+        "Asr": "14:39",
+        "Maghrib": "16:58",
+        "Isha": "18:11"
+      },
+      "hijri": "28 Rajab 1448 AH"
+    },
+    "2027-01-07": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "11:57",
+        "Asr": "14:40",
+        "Maghrib": "16:59",
+        "Isha": "18:12"
+      },
+      "hijri": "29 Rajab 1448 AH"
+    },
+    "2027-01-08": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "11:58",
+        "Asr": "14:40",
+        "Maghrib": "16:59",
+        "Isha": "18:13"
+      },
+      "hijri": "30 Rajab 1448 AH"
+    },
+    "2027-01-09": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "11:58",
+        "Asr": "14:41",
+        "Maghrib": "17:00",
+        "Isha": "18:14"
+      },
+      "hijri": "1 Sha’ban 1448 AH"
+    },
+    "2027-01-10": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "11:59",
+        "Asr": "14:42",
+        "Maghrib": "17:01",
+        "Isha": "18:14"
+      },
+      "hijri": "2 Sha’ban 1448 AH"
+    },
+    "2027-01-11": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "11:59",
+        "Asr": "14:43",
+        "Maghrib": "17:02",
+        "Isha": "18:15"
+      },
+      "hijri": "3 Sha’ban 1448 AH"
+    },
+    "2027-01-12": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "11:59",
+        "Asr": "14:43",
+        "Maghrib": "17:03",
+        "Isha": "18:16"
+      },
+      "hijri": "4 Sha’ban 1448 AH"
+    },
+    "2027-01-13": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "12:00",
+        "Asr": "14:44",
+        "Maghrib": "17:04",
+        "Isha": "18:17"
+      },
+      "hijri": "5 Sha’ban 1448 AH"
+    },
+    "2027-01-14": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "12:00",
+        "Asr": "14:45",
+        "Maghrib": "17:05",
+        "Isha": "18:18"
+      },
+      "hijri": "6 Sha’ban 1448 AH"
+    },
+    "2027-01-15": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "12:01",
+        "Asr": "14:46",
+        "Maghrib": "17:06",
+        "Isha": "18:18"
+      },
+      "hijri": "7 Sha’ban 1448 AH"
+    },
+    "2027-01-16": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "12:01",
+        "Asr": "14:47",
+        "Maghrib": "17:07",
+        "Isha": "18:19"
+      },
+      "hijri": "8 Sha’ban 1448 AH"
+    },
+    "2027-01-17": {
+      "times": {
+        "Fajr": "05:43",
+        "Dhuhr": "12:01",
+        "Asr": "14:48",
+        "Maghrib": "17:08",
+        "Isha": "18:20"
+      },
+      "hijri": "9 Sha’ban 1448 AH"
+    },
+    "2027-01-18": {
+      "times": {
+        "Fajr": "05:42",
+        "Dhuhr": "12:02",
+        "Asr": "14:48",
+        "Maghrib": "17:09",
+        "Isha": "18:21"
+      },
+      "hijri": "10 Sha’ban 1448 AH"
+    },
+    "2027-01-19": {
+      "times": {
+        "Fajr": "05:42",
+        "Dhuhr": "12:02",
+        "Asr": "14:49",
+        "Maghrib": "17:10",
+        "Isha": "18:22"
+      },
+      "hijri": "11 Sha’ban 1448 AH"
+    },
+    "2027-01-20": {
+      "times": {
+        "Fajr": "05:42",
+        "Dhuhr": "12:02",
+        "Asr": "14:50",
+        "Maghrib": "17:11",
+        "Isha": "18:23"
+      },
+      "hijri": "12 Sha’ban 1448 AH"
+    },
+    "2027-01-21": {
+      "times": {
+        "Fajr": "05:42",
+        "Dhuhr": "12:02",
+        "Asr": "14:51",
+        "Maghrib": "17:11",
+        "Isha": "18:23"
+      },
+      "hijri": "13 Sha’ban 1448 AH"
+    },
+    "2027-01-22": {
+      "times": {
+        "Fajr": "05:41",
+        "Dhuhr": "12:03",
+        "Asr": "14:52",
+        "Maghrib": "17:12",
+        "Isha": "18:24"
+      },
+      "hijri": "14 Sha’ban 1448 AH"
+    },
+    "2027-01-23": {
+      "times": {
+        "Fajr": "05:41",
+        "Dhuhr": "12:03",
+        "Asr": "14:52",
+        "Maghrib": "17:13",
+        "Isha": "18:25"
+      },
+      "hijri": "15 Sha’ban 1448 AH"
+    },
+    "2027-01-24": {
+      "times": {
+        "Fajr": "05:41",
+        "Dhuhr": "12:03",
+        "Asr": "14:53",
+        "Maghrib": "17:14",
+        "Isha": "18:26"
+      },
+      "hijri": "16 Sha’ban 1448 AH"
+    },
+    "2027-01-25": {
+      "times": {
+        "Fajr": "05:40",
+        "Dhuhr": "12:03",
+        "Asr": "14:54",
+        "Maghrib": "17:15",
+        "Isha": "18:27"
+      },
+      "hijri": "17 Sha’ban 1448 AH"
+    },
+    "2027-01-26": {
+      "times": {
+        "Fajr": "05:40",
+        "Dhuhr": "12:04",
+        "Asr": "14:55",
+        "Maghrib": "17:16",
+        "Isha": "18:28"
+      },
+      "hijri": "18 Sha’ban 1448 AH"
+    },
+    "2027-01-27": {
+      "times": {
+        "Fajr": "05:40",
+        "Dhuhr": "12:04",
+        "Asr": "14:56",
+        "Maghrib": "17:17",
+        "Isha": "18:29"
+      },
+      "hijri": "19 Sha’ban 1448 AH"
+    },
+    "2027-01-28": {
+      "times": {
+        "Fajr": "05:39",
+        "Dhuhr": "12:04",
+        "Asr": "14:57",
+        "Maghrib": "17:18",
+        "Isha": "18:29"
+      },
+      "hijri": "20 Sha’ban 1448 AH"
+    },
+    "2027-01-29": {
+      "times": {
+        "Fajr": "05:39",
+        "Dhuhr": "12:04",
+        "Asr": "14:57",
+        "Maghrib": "17:19",
+        "Isha": "18:30"
+      },
+      "hijri": "21 Sha’ban 1448 AH"
+    },
+    "2027-01-30": {
+      "times": {
+        "Fajr": "05:38",
+        "Dhuhr": "12:04",
+        "Asr": "14:58",
+        "Maghrib": "17:20",
+        "Isha": "18:31"
+      },
+      "hijri": "22 Sha’ban 1448 AH"
+    },
+    "2027-01-31": {
+      "times": {
+        "Fajr": "05:37",
+        "Dhuhr": "12:05",
+        "Asr": "14:59",
+        "Maghrib": "17:21",
+        "Isha": "18:32"
+      },
+      "hijri": "23 Sha’ban 1448 AH"
+    },
+    "2027-02-01": {
+      "times": {
+        "Fajr": "05:37",
+        "Dhuhr": "12:05",
+        "Asr": "15:00",
+        "Maghrib": "17:22",
+        "Isha": "18:33"
+      },
+      "hijri": "24 Sha’ban 1448 AH"
+    },
+    "2027-02-02": {
+      "times": {
+        "Fajr": "05:36",
+        "Dhuhr": "12:05",
+        "Asr": "15:01",
+        "Maghrib": "17:23",
+        "Isha": "18:34"
+      },
+      "hijri": "25 Sha’ban 1448 AH"
+    },
+    "2027-02-03": {
+      "times": {
+        "Fajr": "05:36",
+        "Dhuhr": "12:05",
+        "Asr": "15:01",
+        "Maghrib": "17:24",
+        "Isha": "18:35"
+      },
+      "hijri": "26 Sha’ban 1448 AH"
+    },
+    "2027-02-04": {
+      "times": {
+        "Fajr": "05:35",
+        "Dhuhr": "12:05",
+        "Asr": "15:02",
+        "Maghrib": "17:25",
+        "Isha": "18:35"
+      },
+      "hijri": "27 Sha’ban 1448 AH"
+    },
+    "2027-02-05": {
+      "times": {
+        "Fajr": "05:34",
+        "Dhuhr": "12:05",
+        "Asr": "15:03",
+        "Maghrib": "17:26",
+        "Isha": "18:36"
+      },
+      "hijri": "28 Sha’ban 1448 AH"
+    },
+    "2027-02-06": {
+      "times": {
+        "Fajr": "05:34",
+        "Dhuhr": "12:05",
+        "Asr": "15:04",
+        "Maghrib": "17:27",
+        "Isha": "18:37"
+      },
+      "hijri": "29 Sha’ban 1448 AH"
+    },
+    "2027-02-07": {
+      "times": {
+        "Fajr": "05:33",
+        "Dhuhr": "12:05",
+        "Asr": "15:04",
+        "Maghrib": "17:28",
+        "Isha": "18:38"
+      },
+      "hijri": "30 Sha’ban 1448 AH"
+    },
+    "2027-02-08": {
+      "times": {
+        "Fajr": "05:32",
+        "Dhuhr": "12:05",
+        "Asr": "15:05",
+        "Maghrib": "17:29",
+        "Isha": "18:39"
+      },
+      "hijri": "1 Ramadan 1448 AH"
+    },
+    "2027-02-09": {
+      "times": {
+        "Fajr": "05:31",
+        "Dhuhr": "12:05",
+        "Asr": "15:06",
+        "Maghrib": "17:30",
+        "Isha": "18:40"
+      },
+      "hijri": "2 Ramadan 1448 AH"
+    },
+    "2027-02-10": {
+      "times": {
+        "Fajr": "05:31",
+        "Dhuhr": "12:05",
+        "Asr": "15:07",
+        "Maghrib": "17:31",
+        "Isha": "18:40"
+      },
+      "hijri": "3 Ramadan 1448 AH"
+    },
+    "2027-02-11": {
+      "times": {
+        "Fajr": "05:30",
+        "Dhuhr": "12:05",
+        "Asr": "15:07",
+        "Maghrib": "17:32",
+        "Isha": "18:41"
+      },
+      "hijri": "4 Ramadan 1448 AH"
+    },
+    "2027-02-12": {
+      "times": {
+        "Fajr": "05:29",
+        "Dhuhr": "12:05",
+        "Asr": "15:08",
+        "Maghrib": "17:33",
+        "Isha": "18:42"
+      },
+      "hijri": "5 Ramadan 1448 AH"
+    },
+    "2027-02-13": {
+      "times": {
+        "Fajr": "05:28",
+        "Dhuhr": "12:05",
+        "Asr": "15:09",
+        "Maghrib": "17:34",
+        "Isha": "18:43"
+      },
+      "hijri": "6 Ramadan 1448 AH"
+    },
+    "2027-02-14": {
+      "times": {
+        "Fajr": "05:27",
+        "Dhuhr": "12:05",
+        "Asr": "15:09",
+        "Maghrib": "17:35",
+        "Isha": "18:44"
+      },
+      "hijri": "7 Ramadan 1448 AH"
+    },
+    "2027-02-15": {
+      "times": {
+        "Fajr": "05:26",
+        "Dhuhr": "12:05",
+        "Asr": "15:10",
+        "Maghrib": "17:35",
+        "Isha": "18:45"
+      },
+      "hijri": "8 Ramadan 1448 AH"
+    },
+    "2027-02-16": {
+      "times": {
+        "Fajr": "05:25",
+        "Dhuhr": "12:05",
+        "Asr": "15:11",
+        "Maghrib": "17:36",
+        "Isha": "18:45"
+      },
+      "hijri": "9 Ramadan 1448 AH"
+    },
+    "2027-02-17": {
+      "times": {
+        "Fajr": "05:24",
+        "Dhuhr": "12:05",
+        "Asr": "15:11",
+        "Maghrib": "17:37",
+        "Isha": "18:46"
+      },
+      "hijri": "10 Ramadan 1448 AH"
+    },
+    "2027-02-18": {
+      "times": {
+        "Fajr": "05:23",
+        "Dhuhr": "12:05",
+        "Asr": "15:12",
+        "Maghrib": "17:38",
+        "Isha": "18:47"
+      },
+      "hijri": "11 Ramadan 1448 AH"
+    },
+    "2027-02-19": {
+      "times": {
+        "Fajr": "05:22",
+        "Dhuhr": "12:05",
+        "Asr": "15:13",
+        "Maghrib": "17:39",
+        "Isha": "18:48"
+      },
+      "hijri": "12 Ramadan 1448 AH"
+    },
+    "2027-02-20": {
+      "times": {
+        "Fajr": "05:21",
+        "Dhuhr": "12:05",
+        "Asr": "15:13",
+        "Maghrib": "17:40",
+        "Isha": "18:49"
+      },
+      "hijri": "13 Ramadan 1448 AH"
+    },
+    "2027-02-21": {
+      "times": {
+        "Fajr": "05:20",
+        "Dhuhr": "12:05",
+        "Asr": "15:14",
+        "Maghrib": "17:41",
+        "Isha": "18:50"
+      },
+      "hijri": "14 Ramadan 1448 AH"
+    },
+    "2027-02-22": {
+      "times": {
+        "Fajr": "05:19",
+        "Dhuhr": "12:05",
+        "Asr": "15:14",
+        "Maghrib": "17:42",
+        "Isha": "18:50"
+      },
+      "hijri": "15 Ramadan 1448 AH"
+    },
+    "2027-02-23": {
+      "times": {
+        "Fajr": "05:18",
+        "Dhuhr": "12:04",
+        "Asr": "15:15",
+        "Maghrib": "17:43",
+        "Isha": "18:51"
+      },
+      "hijri": "16 Ramadan 1448 AH"
+    },
+    "2027-02-24": {
+      "times": {
+        "Fajr": "05:17",
+        "Dhuhr": "12:04",
+        "Asr": "15:15",
+        "Maghrib": "17:43",
+        "Isha": "18:52"
+      },
+      "hijri": "17 Ramadan 1448 AH"
+    },
+    "2027-02-25": {
+      "times": {
+        "Fajr": "05:16",
+        "Dhuhr": "12:04",
+        "Asr": "15:16",
+        "Maghrib": "17:44",
+        "Isha": "18:53"
+      },
+      "hijri": "18 Ramadan 1448 AH"
+    },
+    "2027-02-26": {
+      "times": {
+        "Fajr": "05:15",
+        "Dhuhr": "12:04",
+        "Asr": "15:17",
+        "Maghrib": "17:45",
+        "Isha": "18:54"
+      },
+      "hijri": "19 Ramadan 1448 AH"
+    },
+    "2027-02-27": {
+      "times": {
+        "Fajr": "05:14",
+        "Dhuhr": "12:04",
+        "Asr": "15:17",
+        "Maghrib": "17:46",
+        "Isha": "18:54"
+      },
+      "hijri": "20 Ramadan 1448 AH"
+    },
+    "2027-02-28": {
+      "times": {
+        "Fajr": "05:13",
+        "Dhuhr": "12:04",
+        "Asr": "15:18",
+        "Maghrib": "17:47",
+        "Isha": "18:55"
+      },
+      "hijri": "21 Ramadan 1448 AH"
+    }
+  },
+  "qibla": "24.42° from North (13444.77 km to Makkah)"
+}
