@@ -13,7 +13,7 @@ bodyClass: "bg-background-light dark:bg-background-dark text-gray-900 dark:text-
         .poster-track::-webkit-scrollbar {
             display: none;
         }
-        /* Keep the dots from covering the bottom of the poster (QR codes, dates, etc.) */
+        /* Reserve space below the poster for navigation. */
         #poster-carousel.has-controls .poster-slide > a {
             padding-bottom: 3.5rem;
         }
@@ -71,8 +71,18 @@ bodyClass: "bg-background-light dark:bg-background-dark text-gray-900 dark:text-
                 <div id="poster-carousel" class="lg:col-span-7 relative h-[520px] md:h-[600px] rounded-xl overflow-hidden bg-surface-dark border border-gray-100 dark:border-border-dark shadow-sm" role="region" aria-roledescription="carousel" aria-label="Announcements">
                     <ul class="poster-track flex h-full overflow-x-auto overflow-y-hidden snap-x snap-mandatory">
                         <li class="poster-slide relative shrink-0 w-full h-full snap-center">
-                            <a href="media/IMG_5855.jpeg" target="_blank" rel="noopener" class="relative z-10 block w-full h-full p-4">
-                                <img src="media/IMG_5855.jpeg" alt="Support ICCOC Ramadan 2027: nightly Isha prayers at 7:30 PM, nightly Taraweeh prayers and weekend community iftars. Help us raise $30,000 to cover our Ramadan 2027 program costs. Donate at iccoc.net/donate." class="w-full h-full object-contain drop-shadow-2xl"/>
+                            <a href="media/permanent-home.jpeg" target="_blank" rel="noopener" class="relative z-10 block w-full h-full p-4">
+                                <img src="media/permanent-home.jpeg" alt="ICCOC is close to securing a permanent home near Jamboree and the 405 to serve Newport, Costa Mesa and North Irvine. Please keep this effort in your du’as." class="w-full h-full object-contain drop-shadow-2xl"/>
+                            </a>
+                        </li>
+                        <li class="poster-slide relative shrink-0 w-full h-full snap-center">
+                            <a href="media/community-outreach.jpeg" target="_blank" rel="noopener" class="relative z-10 block w-full h-full p-4">
+                                <img src="media/community-outreach.jpeg" alt="Help our community grow. Share ICCOC events and updates with local friends and family. Follow @ICCOC_MASJID on Instagram and ICCOC on Facebook." class="w-full h-full object-contain drop-shadow-2xl"/>
+                            </a>
+                        </li>
+                        <li class="poster-slide relative shrink-0 w-full h-full snap-center">
+                            <a href="media/ramadan-2027.png" target="_blank" rel="noopener" class="relative z-10 block w-full h-full p-4">
+                                <img src="media/ramadan-2027.png" alt="Help ICCOC raise $50,000 for Ramadan 2027. The program includes nightly Isha at 7:30 PM, Taraweeh prayers and weekend community iftars. Donate at iccoc.net/donate." class="w-full h-full object-contain drop-shadow-2xl"/>
                             </a>
                         </li>
                         <li class="poster-slide relative shrink-0 w-full h-full snap-center">
@@ -82,13 +92,15 @@ bodyClass: "bg-background-light dark:bg-background-dark text-gray-900 dark:text-
                         </li>
                     </ul>
 
-                    <button type="button" data-carousel-prev aria-label="Previous poster" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full bg-background-dark/70 text-white backdrop-blur hover:bg-primary hover:text-background-dark transition-colors">
-                        <span class="material-symbols-outlined">chevron_left</span>
-                    </button>
-                    <button type="button" data-carousel-next aria-label="Next poster" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full bg-background-dark/70 text-white backdrop-blur hover:bg-primary hover:text-background-dark transition-colors">
-                        <span class="material-symbols-outlined">chevron_right</span>
-                    </button>
-                    <div data-carousel-dots class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 items-center gap-2 rounded-full bg-background-dark/60 px-3 py-2 backdrop-blur"></div>
+                    <div data-carousel-controls class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 z-20 items-center gap-3 rounded-full bg-background-dark/70">
+                        <button type="button" data-carousel-prev aria-label="Previous poster" class="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-primary hover:text-background-dark transition-colors">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <div data-carousel-dots class="flex items-center gap-3"></div>
+                        <button type="button" data-carousel-next aria-label="Next poster" class="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-primary hover:text-background-dark transition-colors">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Prayer Times -->
@@ -208,9 +220,7 @@ bodyClass: "bg-background-light dark:bg-background-dark text-gray-900 dark:text-
         const dotsWrap = root.querySelector('[data-carousel-dots]');
 
         root.classList.add('has-controls');
-        dotsWrap.classList.replace('hidden', 'flex');
-        // Phones swipe instead: there the arrows would cover the poster's text
-        [prevBtn, nextBtn].forEach(btn => btn.classList.add('md:flex'));
+        root.querySelector('[data-carousel-controls]').classList.replace('hidden', 'flex');
 
         const dots = slides.map((_, i) => {
             const dot = document.createElement('button');
